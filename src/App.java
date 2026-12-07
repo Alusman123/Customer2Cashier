@@ -21,8 +21,6 @@ public class App{
 
         /*
         while(true){
-        
-<<<<<<< HEAD
         The computation and conditional will be added here.
         check if the inventory is empty 
         it will generate a random customers items cart
@@ -34,20 +32,5 @@ public class App{
         
         }
         */
-=======
-        System.out.println("Hello po Test");
-        System.out.println("Hello po");
-        System.out.println("Hello tech advice support biryani");
-        System.out.println("helllohehllohello gggg");
-    
-
-
-
-
-          // * Hello good day po student sorry for being a burden as a teacher i really
-        // want all of you to be good if not good knowledgable in programming so i decided
-        // to make this to challange you to be better, im very much sorry for this i hope one day 
-        // you all understand that im doing this to prepare you for the future <3   *//
->>>>>>> 349159ea16b59e37207e8d6692dd4d80dae15582
     }
 }
