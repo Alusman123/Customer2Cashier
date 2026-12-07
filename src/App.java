@@ -1,28 +1,47 @@
 import java.util.Random;
 import java.util.Scanner;
 
-/* 
+
 interface Compute{
+        void deductInventory(int[] cart);
 
+        void displayInventory();
+
+        boolean checkInventory();
 }
-class Computed implements Compute{
+class Computation implements Compute{
+        int[] prices;
+        int[] inventoryStock;
+        String[] items;
+        
+        public Computation(int[] prices, int[] inventoryStock, String[] items){ // get values
+                this.prices = prices;
+                this.inventoryStock = inventoryStock;
+                this.items = items; }
+        
+        public int Computing(int[] cart){
+                // compute TOTAL PRICE of items in the cart
+                return 0; // return the TOTAL PRICE
+        }
 
-}*/
-
+        public void deductInventory(int[] cart){
+               // deduct items from INVENTORY based on CART ITEMS
+               }       
+}
 
 public class App{
     public static void main(String[] args){
         Scanner s = new Scanner(System.in);
         Random r = new Random();
 
-        String[] items = {"Milk", "Bread", "Cereal", "Soda", "Chips"};
-        int[] prices = {50, 90, 200, 70, 20};
-        int[] inventoryStock = {20, 20, 20, 20, 20};
-
+        String[] items = {"Milk", "Bread", "Cereal", "Soda", "Chips"}; //dapat daw 50 items in total tas 4 classifications ng items
+        int[] prices = {1, 1, 1, 1, 1};
+        int[] inventoryStock = {1, 1, 1, 1, 1}; // gawin mo muna 1 lahat para madali lang itest 
+        
+        Compute compute = new Computation(prices, inventoryStock, items);
         /*
         while(true){
         
-<<<<<<< HEAD
         The computation and conditional will be added here.
         check if the inventory is empty 
         it will generate a random customers items cart
@@ -30,24 +49,6 @@ public class App{
         check inputSumPrice (loop it until correct)
         Compute the customers money and exactChange
         Check InputChange (loop it until correct)
-        deduct the items from the inventory stock
-        
-        }
-        */
-=======
-        System.out.println("Hello po Test");
-        System.out.println("Hello po");
-        System.out.println("Hello tech advice support biryani");
-        System.out.println("helllohehllohello gggg");
-    
-
-
-
-
-          // * Hello good day po student sorry for being a burden as a teacher i really
-        // want all of you to be good if not good knowledgable in programming so i decided
-        // to make this to challange you to be better, im very much sorry for this i hope one day 
-        // you all understand that im doing this to prepare you for the future <3   *//
->>>>>>> 349159ea16b59e37207e8d6692dd4d80dae15582
+        deduct the items from the inventory stock  */
     }
 }
