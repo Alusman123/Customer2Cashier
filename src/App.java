@@ -41,7 +41,10 @@ public class App{
         Compute compute = new Computation(prices, inventoryStock, items);
         /*
         while(true){
+<<<<<<< HEAD
         
+=======
+>>>>>>> c5472b664675242c45969333b4477b9091455cbe
         The computation and conditional will be added here.
         check if the inventory is empty 
         it will generate a random customers items cart
@@ -49,6 +52,13 @@ public class App{
         check inputSumPrice (loop it until correct)
         Compute the customers money and exactChange
         Check InputChange (loop it until correct)
+<<<<<<< HEAD
         deduct the items from the inventory stock  */
+=======
+        deduct the items from the inventory stock
+        
+        }
+        */
+>>>>>>> c5472b664675242c45969333b4477b9091455cbe
     }
 }
