@@ -1,4 +1,3 @@
-import java.util.Random;
 import java.util.Scanner;
 
 /* 
@@ -10,7 +9,7 @@ class Computed implements Compute{
 }*/
 
 
-public class CustomerCashier{
+public class App{
     public static void main(String[] args){
         Scanner s = new Scanner(System.in);
         Random r = new Random();
