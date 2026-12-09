@@ -1,8 +1,9 @@
+import java.util.InputMismatchException;
 import java.util.Random;
 import java.util.Scanner;
 
 interface Compute{
-        int ComputePrice(int[] cart);\
+        int ComputePrice(int[] cart);
         void displayInventory();
         boolean checkInventory();
         void deductInventory(int[] cart);
@@ -61,6 +62,43 @@ public class App{
                 Compute compute = new Computation(prices, inventoryStock, items);
 
                 while(true){
+                        if(compute.checkInventory()){
+                                System.out.println("Inventory is empty");
+                                break;
+                        }
+
+                        int[] cart = new int[items.length];
+                        System.out.println("==========================");
+                        System.out.println("|   Customer approaches  |");
+                        System.out.println("==========================");
+
+                        for(int i = 0; i < items.length; i++){
+                                int max = Math.min(3, inventoryStock[i]);
+                                cart[i] = r.nextInt(max + 1);
+                                if(cart[i] > 0){
+                                        System.out.println(cart[i] + " x " + items[i] + " | " + prices[i]
+                                                + " = " + (cart[i] * prices[i]) + "      |");
+                                        }
+                                }
+                                
+                        int exactSumPrice = compute.ComputePrice(cart);
+                        System.out.println("==========================");
+                        System.out.println("Total value of items: " + exactSumPrice+"|");
+                        System.out.println("==========================");
+
+                        System.out.print("Enter total price: ");
+                        int inputSumPrice;
+                        while(true){
+                                try{
+                                        inputSumPrice = s.nextInt();
+                                        break;
+                                }catch(InputMismatchException e){
+                                        System.out.print("Invalid input, enter a whole number: ");
+                                        s.next(); // discard the bad input
+                                }
+                        }
+                                
+                                }
                 s.close();
         }
 }
