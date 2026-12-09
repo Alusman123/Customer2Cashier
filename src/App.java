@@ -37,6 +37,7 @@ class Computation implements Compute{
         }
 
         public void displayInventory(){
+                System.out.println("==========================");
                 System.out.println("Current Inventory:");
                 for(int i = 0; i < items.length; i++){
                         System.out.println(items[i] + ": " + inventoryStock[i]);
@@ -61,7 +62,7 @@ public class App{
 
                 Compute compute = new Computation(prices, inventoryStock, items);
 
-                while(true){
+               while(true){
                         if(compute.checkInventory()){
                                 System.out.println("Inventory is empty");
                                 break;
@@ -72,33 +73,93 @@ public class App{
                         System.out.println("|   Customer approaches  |");
                         System.out.println("==========================");
 
-                        for(int i = 0; i < items.length; i++){
+                        for(int i = 0; i < items.length; i++){ // generate random quantity of items for customers cart
                                 int max = Math.min(3, inventoryStock[i]);
                                 cart[i] = r.nextInt(max + 1);
                                 if(cart[i] > 0){
-                                        System.out.println(cart[i] + " x " + items[i] + " | " + prices[i]
-                                                + " = " + (cart[i] * prices[i]) + "      |");
-                                        }
+                                        System.out.println(cart[i] + " x " + items[i] + " | " + prices[i] + " = " + (cart[i] * prices[i]) + "      |");
                                 }
+                        }
                                 
                         int exactSumPrice = compute.ComputePrice(cart);
                         System.out.println("==========================");
-                        System.out.println("Total value of items: " + exactSumPrice+"|");
+                        System.out.println("Total value of items: " + exactSumPrice + "|");
                         System.out.println("==========================");
 
                         System.out.print("Enter total price: ");
                         int inputSumPrice;
+
                         while(true){
                                 try{
                                         inputSumPrice = s.nextInt();
                                         break;
-                                }catch(InputMismatchException e){
+                                }
+                                catch(InputMismatchException e){
                                         System.out.print("Invalid input, enter a whole number: ");
-                                        s.next(); // discard the bad input
+                                        s.next();
                                 }
                         }
-                                
+
+                        while(inputSumPrice != exactSumPrice){
+                                System.out.print("Incorrect sum, enter the correct sum: ");
+
+                                while(true){
+                                        try{
+                                                inputSumPrice = s.nextInt();
+                                                break;
+                                        }
+                                        catch(InputMismatchException e){
+                                                System.out.print("Invalid input, enter a whole number: ");
+                                                s.next();
+                                        }
                                 }
-                s.close();
+                        }
+
+                        int customersMoney = exactSumPrice + 500; //dapat random 0-500 pero wag na no?
+                        int exactChange = customersMoney - exactSumPrice;
+
+                        System.out.println("Customer pays: " + customersMoney);
+                        System.out.print("Enter change: ");
+                        int inputChange;
+
+                        while(true){
+                                try{
+                                        inputChange = s.nextInt();
+                                        break;
+                                }
+                                catch(InputMismatchException e){
+                                        System.out.print("Invalid input, enter a whole number: ");
+                                        s.next();
+                                }
+                        }
+
+                        while(inputChange != exactChange){
+                                System.out.print("Incorrect change, enter the correct change: ");
+
+                                while(true){
+                                        try{
+                                                inputChange = s.nextInt();
+                                                break;
+                                        }
+                                        catch(InputMismatchException e){
+                                                System.out.print("Invalid input, enter a whole number: ");
+                                                s.next();
+                                        }
+                                }
+                        }
+
+                        compute.deductInventory(cart);
+                        System.out.println("Customer has been checked out.");
+                        System.out.print("Display inventory? (y/n): ");
+
+                        String choice = s.next();
+                        if(choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")){
+                                compute.displayInventory();
+                        }
+                        else{
+                                System.out.println("Inventory not displayed.");
+                        }
+                }
+                       s.close();
+                }
         }
-}
