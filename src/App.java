@@ -5,6 +5,7 @@ import java.util.Scanner;
 interface Compute{
         int ComputePrice(int[] cart);
         void displayInventory();
+        void displayInventory(String title);
         boolean checkInventory();
         void deductInventory(int[] cart);
 }
@@ -44,6 +45,14 @@ class Computation implements Compute{
                         System.out.println(items[i] + ": " + inventoryStock[i]);
                 }
         }
+
+        public void displayInventory(String title){
+                System.out.println("==========================");
+                System.out.println(title);
+                for(int i = 0; i < items.length; i++){
+                        System.out.println(items[i] + ": " + inventoryStock[i]);
+                }
+        }
         
         public void deductInventory(int[] cart){
                 for(int i = 0; i < cart.length; i++){
@@ -74,6 +83,9 @@ public class App{
                         }
 
                         int[] cart = new int[items.length];
+                        
+                        compute.displayInventory();
+                        System.out.println("");
                         System.out.println("==========================");
                         System.out.println("|   Customer approaches  |");
                         System.out.println("==========================");
@@ -161,7 +173,7 @@ public class App{
 
                         String choice = s.next();
                         if(choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")){
-                                compute.displayInventory();
+                                compute.displayInventory("Updated Inventory:");
                         }
                         else{
                                 System.out.println("Inventory not displayed.");
