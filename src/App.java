@@ -3,7 +3,6 @@ import java.util.Random;
 import java.util.Scanner;
 
 interface Compute{
-<<<<<<< HEAD
     int ComputePrice(int[] cart);
     void displayInventory();
     void displayInventory(String title);
@@ -16,20 +15,6 @@ class Computation implements Compute{
     int[] inventoryStock;
     String[] items;
     static int totalCustomers = 0;
-=======
-        int ComputePrice(int[] cart);
-        void displayInventory();
-        void displayInventory(String title);
-        boolean checkInventory();
-        void deductInventory(int[] cart);
-}
-
-class Computation implements Compute{
-        int[] prices;
-        int[] inventoryStock;
-        String[] items;
-        static int totalCustomers = 0;
->>>>>>> f352300276156f14c0368fc5fb2105f1ee87d214
 
     public Computation(int[] prices, int[] inventoryStock, String[] items){
         this.prices = prices;
@@ -68,14 +53,6 @@ class Computation implements Compute{
             System.out.println(items[i] + ": " + inventoryStock[i]);
             }
         }
-
-        public void displayInventory(String title){
-                System.out.println("==========================");
-                System.out.println(title);
-                for(int i = 0; i < items.length; i++){
-                        System.out.println(items[i] + ": " + inventoryStock[i]);
-                }
-        }
         
     public void deductInventory(int[] cart){
         for(int i = 0; i < cart.length; i++){
@@ -83,15 +60,9 @@ class Computation implements Compute{
             }
         }
 
-<<<<<<< HEAD
     public static void displayTotalCustomers(){
         System.out.println("Total customers served: " + totalCustomers);
     }
-=======
-        public static void displayTotalCustomers(){
-                System.out.println("Total customers served: " + totalCustomers);
-        }
->>>>>>> f352300276156f14c0368fc5fb2105f1ee87d214
 }
 
 public class App{
@@ -111,23 +82,19 @@ public class App{
                 break;
             }
 
-<<<<<<< HEAD
             int[] cart = new int[items.length];
+            
                         
             compute.displayInventory();
+            System.out.println("");
+            System.out.println("======  PRICE LIST  ======");
+            System.out.println("Milk - 50  Bread - 90 ");
+            System.out.println("Soda - 80  Chips - 30");
+            System.out.println("    Cereal - 150 ");
             System.out.println("");
             System.out.println("==========================");
             System.out.println("    Customer approaches   ");
             System.out.println("==========================");
-=======
-                        int[] cart = new int[items.length];
-                        
-                        compute.displayInventory();
-                        System.out.println("");
-                        System.out.println("==========================");
-                        System.out.println("|   Customer approaches  |");
-                        System.out.println("==========================");
->>>>>>> f352300276156f14c0368fc5fb2105f1ee87d214
 
             for(int i = 0; i < items.length; i++){
                 int max = Math.min(3, inventoryStock[i]);
@@ -145,7 +112,6 @@ public class App{
             System.out.print("Enter total price: ");
             int inputSumPrice;
 
-<<<<<<< HEAD
             while(true){
                 try{
                     inputSumPrice = s.nextInt();
@@ -226,81 +192,3 @@ public class App{
         s.close();
     }
 }
-=======
-                        while(true){
-                                try{
-                                        inputSumPrice = s.nextInt();
-                                        break;
-                                }
-                                catch(InputMismatchException e){
-                                        System.out.print("Invalid input, enter a whole number: ");
-                                        s.next();
-                                }
-                        }
-
-                        while(inputSumPrice != exactSumPrice){
-                                System.out.print("Incorrect sum, enter the correct sum: ");
-
-                                while(true){
-                                        try{
-                                                inputSumPrice = s.nextInt();
-                                                break;
-                                        }
-                                        catch(InputMismatchException e){
-                                                System.out.print("Invalid input, enter a whole number: ");
-                                                s.next();
-                                        }
-                                }
-                        }
-
-                        int customersMoney = exactSumPrice + 500; //dapat random 0-500 pero wag na no?
-                        int exactChange = customersMoney - exactSumPrice;
-
-                        System.out.println("Customer pays: " + customersMoney);
-                        System.out.print("Enter change: ");
-                        int inputChange;
-
-                        while(true){
-                                try{
-                                        inputChange = s.nextInt();
-                                        break;
-                                }
-                                catch(InputMismatchException e){
-                                        System.out.print("Invalid input, enter a whole number: ");
-                                        s.next();
-                                }
-                        }
-
-                        while(inputChange != exactChange){
-                                System.out.print("Incorrect change, enter the correct change: ");
-
-                                while(true){
-                                        try{
-                                                inputChange = s.nextInt();
-                                                break;
-                                        }
-                                        catch(InputMismatchException e){
-                                                System.out.print("Invalid input, enter a whole number: ");
-                                                s.next();
-                                         }
-                                }
-                        }
-
-                        compute.deductInventory(cart);
-                        System.out.println("Customer has been checked out.");
-                        Computation.totalCustomers++;
-                        Computation.displayTotalCustomers();
-                        System.out.print("Display inventory? (y/n): ");
-
-                        String choice = s.next();
-                        if(choice.equalsIgnoreCase("y") || choice.equalsIgnoreCase("yes")){
-                                compute.displayInventory("Updated Inventory:");
-                        }
-                        else{
-                                System.out.println("Inventory not displayed.");
-                        }
-                }
-                                s.close();
-        }
-}
->>>>>>> f352300276156f14c0368fc5fb2105f1ee87d214
