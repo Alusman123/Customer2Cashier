@@ -144,7 +144,7 @@ public class App{
                                         catch(InputMismatchException e){
                                                 System.out.print("Invalid input, enter a whole number: ");
                                                 s.next();
-                                        }
+                                         }
                                 }
                         }
 
