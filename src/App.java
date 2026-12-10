@@ -13,6 +13,7 @@ class Computation implements Compute{
         int[] prices;
         int[] inventoryStock;
         String[] items;
+        static int totalCustomers = 0;
 
         public Computation(int[] prices, int[] inventoryStock, String[] items){
                 this.prices = prices;
@@ -48,6 +49,10 @@ class Computation implements Compute{
                 for(int i = 0; i < cart.length; i++){
                         inventoryStock[i] -= cart[i];
                 }
+        }
+
+        public static void displayTotalCustomers(){
+                System.out.println("Total customers served: " + totalCustomers);
         }
 }
 
@@ -150,6 +155,8 @@ public class App{
 
                         compute.deductInventory(cart);
                         System.out.println("Customer has been checked out.");
+                        Computation.totalCustomers++;
+                        Computation.displayTotalCustomers();
                         System.out.print("Display inventory? (y/n): ");
 
                         String choice = s.next();
@@ -160,6 +167,6 @@ public class App{
                                 System.out.println("Inventory not displayed.");
                         }
                 }
-                       s.close();
-                }
+                                s.close();
         }
+}
