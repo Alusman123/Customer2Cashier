@@ -2,7 +2,7 @@ import java.util.InputMismatchException;
 import java.util.Random;
 import java.util.Scanner;
 
-public class Main{
+public class App{
     public static void main(String[] args){
         Scanner s = new Scanner(System.in);
         Random r = new Random();
